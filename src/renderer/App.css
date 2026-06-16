@@ -1,0 +1,217 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0a0a;
+  color: #e8e8e8;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.drag-region {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  -webkit-app-region: drag;
+  z-index: 100;
+}
+
+.drag-region button {
+  -webkit-app-region: no-drag;
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  padding-top: calc(2rem + 32px);
+}
+
+/* Exercise display */
+
+.exercise-card {
+  text-align: center;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.exercise-name {
+  font-size: 3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.exercise-name.pushups {
+  color: #ff6b35;
+}
+
+.exercise-name.squats {
+  color: #4ecdc4;
+}
+
+.exercise-reps {
+  font-size: 1.5rem;
+  font-weight: 300;
+  opacity: 0.7;
+  margin-top: 0.25rem;
+}
+
+/* Timer */
+
+.timer {
+  font-size: 6rem;
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  margin-top: 1.5rem;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.timer.pulse {
+  animation: pulse 0.5s ease infinite;
+}
+
+/* Progress */
+
+.progress-text {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.4;
+  margin-top: 1.5rem;
+}
+
+.progress-bar {
+  width: 100%;
+  max-width: 300px;
+  height: 2px;
+  background: #222;
+  margin-top: 0.75rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff6b35, #4ecdc4);
+  transition: width 0.3s ease;
+}
+
+/* Controls */
+
+.controls {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn {
+  min-width: 120px;
+  padding: 1rem 2rem;
+  border: 1px solid #333;
+  background: transparent;
+  color: #e8e8e8;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s;
+  -webkit-app-region: no-drag;
+}
+
+.btn:hover {
+  border-color: #666;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.btn-primary {
+  border-color: #ff6b35;
+  color: #ff6b35;
+}
+
+.btn-primary:hover {
+  background: rgba(255, 107, 53, 0.1);
+}
+
+/* Stats */
+
+.stats {
+  display: flex;
+  flex-direction: row;
+  gap: 3rem;
+  margin-top: auto;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.4;
+}
+
+/* Done screen */
+
+.done-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.done-stats {
+  display: flex;
+  flex-direction: row;
+  gap: 3rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.done-stats .stat-value {
+  font-size: 2.5rem;
+}
+
+/* Idle screen */
+
+.idle-title {
+  font-size: 2rem;
+  font-weight: 300;
+  opacity: 0.6;
+}
+
+.idle-subtitle {
+  font-size: 0.875rem;
+  opacity: 0.3;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 400px) {
+  .exercise-name { font-size: 2rem; }
+  .exercise-reps { font-size: 1.125rem; }
+  .timer { font-size: 4rem; }
+  .done-title { font-size: 1.75rem; }
+  .done-stats .stat-value { font-size: 2rem; }
+  .stat-value { font-size: 1.5rem; }
+  .idle-title { font-size: 1.5rem; }
+  .app { padding: 1rem; padding-top: calc(1rem + 32px); }
+}
